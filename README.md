@@ -1,12 +1,31 @@
 <h1 id="modern-flames-cards">
-  <img src="docs/cover.jpg" alt="Modern Flames cards for Home Assistant: a minimal glow card, a live fire card and a fireside overview grid">
+  <picture>
+    <source media="(max-width: 650px) and (prefers-color-scheme: dark)" srcset="docs/readme/cover-mobile-dark.jpg">
+    <source media="(max-width: 650px)" srcset="docs/readme/cover-mobile-light.jpg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/cover-dark.jpg">
+    <img src="docs/readme/cover-light.jpg" alt="Modern Flames cards for Home Assistant: Hearth cards in the minimal glow style beside the same cards with live fire">
+  </picture>
 </h1>
 
-Open the dashboard on a cold evening and the fireplace card is already glowing in the same colours as the real flames, embers and downlight. Turn the heat to low, set a two-hour timer, or switch the flames to blue for a party, all from one card. These are Home Assistant dashboard cards for Modern Flames Wi-Fi fireplaces running locally through [tuya-local](https://github.com/make-all/tuya-local).
+**Modern Flames cards are Home Assistant dashboard cards for Modern Flames Wi-Fi fireplaces.** They run against fireplaces connected locally through [tuya-local](https://github.com/make-all/tuya-local).
 
-**[Install](#install)** · [See the cards](#the-cards) · [Make it yours](#make-it-yours) · [Get your fireplace into Home Assistant first](docs/INTEGRATION.md)
+Open the dashboard on a cold evening and the fireplace card is already glowing in the same colours as the real flames, embers and downlight. Turn the heat to low, set a two-hour timer, or switch the flames to blue for a party, all from one card.
 
-## Two looks
+| Stage | Runs on | Tested | License |
+| --- | --- | --- | --- |
+| Demo, phone and real-hardware testing pending | Home Assistant 2026.9+, tuya-local 2026.8.1+, button-card (Studio needs nothing else) | Home Assistant 2026.11.2 and button-card 7.0.1, in desktop Chrome against demo fireplaces | MIT |
+
+**[Install](#quickstart)** · [Get your fireplace into Home Assistant first](docs/INTEGRATION.md) · [Card guide on forkthis](https://forkthis.ai/docs/modern-flames-cards/) · [Fireplace setup guide on forkthis](https://forkthis.ai/docs/modern-flames-home-assistant/)
+
+## What it can do
+
+- **Power and heat.** Turn the fireplace on (flames only) or off, and cycle the heater Off → Low → High. The card shows the room temperature, and the target temperature whenever the heater is running.
+- **Colours.** See the flame, ember and downlight colours at a glance. Tap a zone for Home Assistant's colour picker, or pick a swatch on the Studio card.
+- **Scenes, speed and timer.** Step through the fireplace's 11 scenes, the 4 flame motor speeds and the off timer. Hold any button for the full Home Assistant dialog.
+- **Four layouts.** A hero card, a slim chip row, an overview tile for a grid, and an all-in-one Studio card with a demo mode.
+- **Yours to style.** Pick the look, the buttons, the corner radius, a compact size, fixed preview colours and brightness, or switch animation off entirely for slow wall tablets.
+
+### Two looks
 
 | Minimal glow (default) | Live fire |
 | --- | --- |
@@ -17,15 +36,7 @@ Open the dashboard on a cold evening and the fireplace card is already glowing i
 
 Both looks follow the fireplace live: colours, brightness, fade and jump scenes, and the flame motor speed. When the fireplace is off, the card goes dark.
 
-## What it can do
-
-- **Power and heat.** Turn the fireplace on (flames only) or off, and cycle the heater Off → Low → High. The card shows the room temperature, and the target temperature whenever the heater is running.
-- **Colours.** See the flame, ember and downlight colours at a glance. Tap a zone for Home Assistant's colour picker, or pick a swatch on the Studio card.
-- **Scenes, speed and timer.** Step through the fireplace's 11 scenes, the 4 flame motor speeds and the off timer. Hold any button for the full Home Assistant dialog.
-- **Four layouts.** A hero card, a slim chip row, an overview tile for a grid, and an all-in-one Studio card with a demo mode.
-- **Yours to style.** Pick the look, the buttons, the corner radius, a compact size, fixed preview colours and brightness, or switch animation off entirely for slow wall tablets.
-
-## The cards
+### The cards
 
 | Card | What it is | Needs |
 | --- | --- | --- |
@@ -33,6 +44,8 @@ Both looks follow the fireplace live: colours, brightness, fade and jump scenes,
 | **Ember Chips** | One slim pill per fireplace: a tiny glowing orb, name and status, then Power, Heat and Scene. Follows your light or dark theme. | button-card |
 | **Fireside Overview** | One tile per fireplace for a grid, with heat and timer badges. Tap for details, hold to turn on or off. | button-card |
 | **Studio** | Every control in one card: heat, target stepper, colour swatches, scenes, flame speed and timer. Has a demo mode. | `modern-flames-card.js` only |
+
+## See it
 
 | Hearth: glow | Hearth: live fire |
 | --- | --- |
@@ -61,20 +74,16 @@ Both looks follow the fireplace live: colours, brightness, fade and jump scenes,
 
 Every screenshot uses the fake fireplaces in [`demo/`](demo/) on a test install, so nothing real was switched to take them.
 
-## Requirements
+<a id="install"></a>
 
-[![Tested on Home Assistant 2026.11.2](https://img.shields.io/badge/Home_Assistant-tested_on_2026.11.2-F26B1D)](#requirements)
-[![button-card 7.0.1](https://img.shields.io/badge/button--card-7.0.1-B23A12)](#requirements)
-[![MIT License](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+## Quickstart
+
+### Requirements
 
 - **A Modern Flames fireplace in Home Assistant** through [tuya-local](https://github.com/make-all/tuya-local), 2026.8.1 or newer, using the *Modern Flames Landscape Pro Slim* device profile. Not there yet? Follow the **[integration guide](docs/INTEGRATION.md)**.
 - **Home Assistant** 2026.9 or newer. Tested on 2026.11.2.
 - **[button-card](https://github.com/custom-cards/button-card)** from HACS for Hearth, Ember Chips and Fireside Overview. Tested with 7.0.1. Studio needs nothing else.
 - **Live fire** needs WebGL, which every current browser and the Companion apps have. Without it the card shows the glow instead.
-
-These were tested in desktop Chrome against demo fireplaces. Phone, tablet and real-hardware testing is still pending.
-
-## Install
 
 ### Hearth, Ember Chips and Fireside Overview (button-card templates)
 
@@ -126,6 +135,39 @@ flame_style: glow          # or shader
 
 More in [`examples/`](examples/).
 
+### Try it without a fireplace
+
+[`demo/custom_components/modern_flames_demo`](demo/) makes fake fireplaces with exactly tuya-local's entities, for a **test** install. [`examples/demo-dashboard.yaml`](examples/demo-dashboard.yaml) is a YAML dashboard with every card and style. See [demo/README.md](demo/README.md).
+
+## How it’s built
+
+- **One shared flame preview.** The preview is one function, `mfStage`, in [`src/stage.js`](src/stage.js) and [`src/stage.css`](src/stage.css). The live fire is a small WebGL element in [`src/fire.js`](src/fire.js). `tools/build.py` copies all three into the button-card templates and the Studio card, so every card draws the same flame.
+- **Two ways to ship.** Hearth, Ember Chips and Fireside Overview are button-card templates in [`button-card/modern-flames-templates.yaml`](button-card/modern-flames-templates.yaml). Studio is a standalone custom element, [`dist/modern-flames-card.js`](dist/modern-flames-card.js), with no dependencies and no build step, which HACS installs as a dashboard resource.
+- **A fake fireplace for testing.** [`demo/`](demo/) is a tiny custom integration that creates fireplaces with the same entities tuya-local makes, and `tools/gen_demo_dashboard.py` builds a dashboard with every card and style on top of it.
+
+### How the controls map to the fireplace
+
+- **Power** sets the climate to `fan_only` (flames on, no heat) or `off`. Off powers down the whole unit, lights included; the fireplace has one power switch.
+- **Heat** cycles the climate fan mode: off → low → high. Low or high means the heater is running, which Home Assistant shows as `heat`.
+- **Scene, Timer and Speed** step to the next option. Hold any button for the full dialog.
+- **Colour zones**: a zone is "off" at brightness 0; the unit has no separate zone switches. With **Sync lights** on, the fireplace changes all three zones together.
+- **Target temperature** only exists while heating. Studio's stepper is clamped to the unit's range (50–85 °F).
+- The room temperature comes from the fireplace's own sensor, which reads warm while it runs.
+
+### Performance
+
+| Style | Download | CPU |
+| --- | --- | --- |
+| Glow | under 1 KB of CSS | lowest: three slow CSS transforms |
+| Live fire | about 3 KB gzipped of WebGL code | higher, depends on the GPU. 30 fps cap, rendered below screen resolution, paused off-screen and in background tabs |
+| Illustrated | none extra | highest: many animated SVG layers |
+
+On a slow wall tablet, use `glow` or set `realistic: false`. The whole Studio card is about 12 KB gzipped.
+
+## One design decision
+
+**A calm glow by default, live fire as an option.** The default preview is a slowly drifting gradient in your flame and ember colours that costs almost nothing on CPU, so it suits a wall tablet that stays on all evening. Live fire is one line away (`flame_style: shader`), capped at 30 fps and paused off-screen, and it falls back to the glow on a device without WebGL. Both follow the fireplace live, so the card matches the room either way.
+
 ## Make it yours
 
 Button-card options go under `variables:`. Studio options go at the top level of the card.
@@ -158,28 +200,15 @@ my_theme:
   mf-control-bg: "rgba(255,255,255,.05)"
 ```
 
-## How the controls map to the fireplace
+### Customising the code
 
-- **Power** sets the climate to `fan_only` (flames on, no heat) or `off`. Off powers down the whole unit, lights included; the fireplace has one power switch.
-- **Heat** cycles the climate fan mode: off → low → high. Low or high means the heater is running, which Home Assistant shows as `heat`.
-- **Scene, Timer and Speed** step to the next option. Hold any button for the full dialog.
-- **Colour zones**: a zone is "off" at brightness 0; the unit has no separate zone switches. With **Sync lights** on, the fireplace changes all three zones together.
-- **Target temperature** only exists while heating. Studio's stepper is clamped to the unit's range (50–85 °F).
-- The room temperature comes from the fireplace's own sensor, which reads warm while it runs.
+Edit the flame preview in [`src/stage.js`](src/stage.js) and [`src/stage.css`](src/stage.css), or the live fire in [`src/fire.js`](src/fire.js). Then run `python3 tools/build.py` to copy them into the button-card templates and the Studio card. `python3 tools/gen_demo_dashboard.py` rebuilds the demo dashboard.
 
-## Performance
+## Known limits
 
-| Style | Download | CPU |
-| --- | --- | --- |
-| Glow | under 1 KB of CSS | lowest: three slow CSS transforms |
-| Live fire | about 3 KB gzipped of WebGL code | higher, depends on the GPU. 30 fps cap, rendered below screen resolution, paused off-screen and in background tabs |
-| Illustrated | none extra | highest: many animated SVG layers |
-
-On a slow wall tablet, use `glow` or set `realistic: false`. The whole Studio card is about 12 KB gzipped.
-
-## Try it without a fireplace
-
-[`demo/custom_components/modern_flames_demo`](demo/) makes fake fireplaces with exactly tuya-local's entities, for a **test** install. [`examples/demo-dashboard.yaml`](examples/demo-dashboard.yaml) is a YAML dashboard with every card and style. See [demo/README.md](demo/README.md).
+- **Tested on a desktop, against fake fireplaces.** These were tested in desktop Chrome against demo fireplaces. Phone, tablet and real-hardware testing is still pending.
+- **One profile.** The cards expect the entities tuya-local creates with the *Modern Flames Landscape Pro Slim* profile. Other names work through `prefix` or `entities`.
+- **Off means all off.** The fireplace has one power switch, so turning it off also turns off the lights.
 
 ## FAQ
 
@@ -191,14 +220,12 @@ On a slow wall tablet, use `glow` or set `realistic: false`. The whole Studio ca
 
 **The temperatures look wrong.** Set the fireplace's temperature unit to match Home Assistant. The [integration guide](docs/INTEGRATION.md#tips) shows how.
 
-## Customising the code
-
-The flame preview is one shared function, `mfStage`, in [`src/stage.js`](src/stage.js) and [`src/stage.css`](src/stage.css), and the live fire element is [`src/fire.js`](src/fire.js). `python3 tools/build.py` copies them into the button-card templates and the Studio card. `python3 tools/gen_demo_dashboard.py` rebuilds the demo dashboard.
-
 ## Credits and license
-
-[![MIT License](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
 Free to use and adapt under the [MIT License](LICENSE). Thanks to [tuya-local](https://github.com/make-all/tuya-local) by make-all and contributors, which does all the local device work, including the Landscape Pro Slim profile from [PR #5739](https://github.com/make-all/tuya-local/pull/5739), and to [button-card](https://github.com/custom-cards/button-card) by RomRider and contributors.
 
 An independent community project. Modern Flames is a trademark of its owner; this project isn't affiliated with or endorsed by Modern Flames, Tuya or Home Assistant. Buttons on these cards send real commands to your fireplace, including heat.
+
+---
+
+<p><img src="docs/readme/fork.svg" width="18" height="18" alt=""> <b>Part of <a href="https://forkthis.ai/">forkthis</a></b> · projects and proofs of concept · <a href="https://forkthis.ai/docs/modern-flames-cards/">Modern Flames cards guide</a></p>
